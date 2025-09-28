@@ -1,0 +1,21 @@
+body { font-family: system-ui, sans-serif; margin: 16px; }
+nav a { margin-right: 12px; }
+.container { margin-top: 16px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(52px, 1fr));
+  gap: 6px;
+  max-width: 680px;
+}
+.seat {
+  border: 1px solid #ccc;
+  padding: 6px;
+  text-align: center;
+  border-radius: 6px;
+  user-select: none;
+}
+.seat.free { background: #f2fff2; }
+.seat.reserved { background: #ffecec; text-decoration: line-through; opacity: 0.6; }
+.flash { padding: 8px; margin: 12px 0; border-radius: 4px; }
+.flash.success { background: #e6ffed; border: 1px solid #abf5c6; }
+.flash.error { background: #ffe6e6; border: 1px solid #ffc1c1; }
