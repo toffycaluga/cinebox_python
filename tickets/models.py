@@ -40,7 +40,7 @@ class Seat(models.Model):
         return f"{self.row}{self.number} - {self.screening}"
     
 class Booking(models.Model):
-    Screening = models.ForeignKey(Screening, on_delete=models.CASCADE, related_name="bookings")
+    screening = models.ForeignKey(Screening, on_delete=models.CASCADE, related_name="bookings")
     customer_name = models.CharField(max_length=120, blank=True)
     created_at = models.DateField(auto_now_add = True)
     total_price = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("0.00"))
