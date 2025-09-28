@@ -1,0 +1,25 @@
+{% extends "tickets/layout.html" %}
+{% block content %}
+  <h1>{{ screening.movie.title }}</h1>
+  <p>Función: {{ screening.starts_at|date:"d/m/Y H:i" }} — Sala: {{ screening.room }} — Precio base: ${{ screening.base_price }}</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <label>Nombre del cliente (opcional):</label>
+    <input type="text" name="customer_name" placeholder="Tu nombre" />
+
+    <h2>Selecciona tus asientos</h2>
+    <div class="grid">
+      {% for seat in seats %}
+        <label class="seat {{ seat.is_reserved|yesno:'reserved,free' }}">
+          <input type="checkbox" name="seats" value="{{ seat.id }}" {% if seat.is_reserved %}disabled{% endif %}>
+          {{ seat.row }}{{ seat.number }}
+        </label>
+      {% endfor %}
+    </div>
+
+    <button type="submit">Reservar</button>
+  </form>
+
+  <p><a href="/">Volver</a></p>
+{% endblock %}

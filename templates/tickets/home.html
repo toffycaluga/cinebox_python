@@ -1,0 +1,15 @@
+{% extends "tickets/layout.html" %}
+{% block content %}
+    <h1>Funciones disponibles</h1>
+    <ul>
+        {% for s in screenings %}
+            <li>
+                <a href="{% url 'screening_detail' s.pk %}">
+                    {{ s.movie.title }} - {{ s.starts_at|date:"d/m/Y H:i"}} ({{ s.room }})
+                </a>
+            </li>
+        {% empty %}
+            <li>No hay funciones cargadas.</li>
+        {% endfor%}
+    </ul>
+{% endblock%}
